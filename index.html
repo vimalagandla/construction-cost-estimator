@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildWise | Construction Cost Estimator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="BuildWise home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>Build<span>Wise</span></span>
+        </a>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="active" href="#estimator"><span class="nav-icon">⌑</span>Estimator</a>
+          <a href="#breakdown"><span class="nav-icon">▤</span>Cost breakdown</a>
+          <a href="#notes"><span class="nav-icon">☷</span>Project notes</a>
+        </nav>
+
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <p>Planning a build?</p>
+          <small>Use this estimate as a starting point before requesting contractor quotes.</small>
+        </div>
+
+        <p class="sidebar-footer">BUILDWISE © 2024</p>
+      </aside>
+
+      <section class="workspace" id="top">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PROJECT PLANNER</p>
+            <h1>Cost estimator</h1>
+          </div>
+          <div class="header-actions">
+            <span class="saved"><span class="saved-dot"></span>Auto-saved</span>
+            <button class="icon-button" id="printBtn" type="button" aria-label="Print estimate">↗</button>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">YOUR BUILD, CLARIFIED</p>
+            <h2>Plan with confidence.</h2>
+            <p>Adjust the details below to see an instant, itemized projection of your construction budget.</p>
+          </div>
+          <div class="hero-stat">
+            <span>ESTIMATE ACCURACY</span>
+            <strong>± 10%</strong>
+            <small>based on current averages</small>
+          </div>
+          <div class="blueprint-lines" aria-hidden="true"></div>
+        </section>
+
+        <div class="content-grid" id="estimator">
+          <form class="controls-card" id="estimatorForm">
+            <div class="section-heading">
+              <div class="section-number">01</div>
+              <div>
+                <h2>Project details</h2>
+                <p>Tell us the shape of your project.</p>
+              </div>
+            </div>
+
+            <label class="field full">
+              <span>Project name</span>
+              <input id="projectName" type="text" value="New residence" />
+            </label>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Building type</span>
+                <select id="buildingType">
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="renovation">Renovation</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Location</span>
+                <select id="location">
+                  <option value="metro">Metro city</option>
+                  <option value="urban">Urban area</option>
+                  <option value="rural">Rural area</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Length <em>(ft)</em></span>
+                <input id="length" type="number" min="1" value="40" />
+              </label>
+              <label class="field">
+                <span>Width <em>(ft)</em></span>
+                <input id="width" type="number" min="1" value="30" />
+              </label>
+              <label class="field">
+                <span>Number of floors</span>
+                <select id="floors">
+                  <option value="1">1 floor</option>
+                  <option value="2" selected>2 floors</option>
+                  <option value="3">3 floors</option>
+                  <option value="4">4 floors</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Build quality</span>
+                <select id="quality">
+                  <option value="basic">Essential</option>
+                  <option value="standard" selected>Standard</option>
+                  <option value="premium">Premium</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="section-heading compact">
+              <div class="section-number">02</div>
+              <div>
+                <h2>Cost adjustments</h2>
+                <p>Fine-tune local variables.</p>
+              </div>
+            </div>
+
+            <label class="range-field" for="contingency">
+              <span><b>Contingency reserve</b><output id="contingencyOutput">10%</output></span>
+              <input id="contingency" type="range" min="0" max="25" value="10" />
+              <small>Recommended for unexpected site conditions and price changes.</small>
+            </label>
+
+            <label class="check-field" for="architect">
+              <input id="architect" type="checkbox" checked />
+              <span class="custom-check"></span>
+              <span><b>Include design & permits</b><small>Adds architectural, engineering, and approval costs.</small></span>
+            </label>
+          </form>
+
+          <aside class="estimate-card" aria-live="polite">
+            <div class="estimate-topline">
+              <span>ESTIMATED PROJECT COST</span>
+              <span class="currency-label">INR</span>
+            </div>
+            <h2 id="grandTotal">₹0</h2>
+            <p class="estimate-area"><span id="totalArea">0</span> sq ft total build area</p>
+
+            <div class="cost-bar" aria-label="Cost allocation">
+              <span class="bar-structure"></span><span class="bar-finish"></span><span class="bar-labor"></span><span class="bar-other"></span>
+            </div>
+            <div class="legend">
+              <span><i class="structure-dot"></i>Structure</span>
+              <span><i class="finish-dot"></i>Finishes</span>
+              <span><i class="labor-dot"></i>Labor</span>
+              <span><i class="other-dot"></i>Other</span>
+            </div>
+
+            <div class="estimate-metrics">
+              <div><span>Cost / sq ft</span><b id="costPerSqft">₹0</b></div>
+              <div><span>Est. duration</span><b id="duration">0 months</b></div>
+            </div>
+
+            <button id="downloadBtn" class="download-button" type="button"><span>↓</span> Download estimate</button>
+            <p class="estimate-disclaimer">Indicative estimate only. Final cost depends on design, site, and market rates.</p>
+          </aside>
+        </div>
+
+        <section class="breakdown-card" id="breakdown">
+          <div class="breakdown-heading">
+            <div>
+              <p class="eyebrow">WHERE YOUR BUDGET GOES</p>
+              <h2>Cost breakdown</h2>
+            </div>
+            <div class="breakdown-total">Subtotal <strong id="subtotal">₹0</strong></div>
+          </div>
+          <div class="breakdown-list" id="breakdownList"></div>
+        </section>
+
+        <section class="notes-card" id="notes">
+          <span>NOTE</span>
+          <p>Material rates vary by city and selected brands. Request a detailed quote once your drawings and specifications are ready.</p>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
